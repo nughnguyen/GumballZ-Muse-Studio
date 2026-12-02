@@ -1,0 +1,43 @@
+name: Build and publish Windows release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Verify release tag matches package version
+        shell: pwsh
+        run: |
+          $package = Get-Content package.json -Raw | ConvertFrom-Json
+          $expected = "v$($package.version)"
+          if ("${{ github.ref_name }}" -ne $expected) {
+            throw "Tag ${{ github.ref_name }} does not match package version $expected."
+          }
+
+      - name: Build portable Windows executable
+        shell: pwsh
+        run: ./Build-GumballZ.ps1
+
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: pwsh
+        run: |
+          $exe = Get-ChildItem dist -Filter '*.exe' -File | Select-Object -First 1
+          if (-not $exe) { throw 'Build did not produce an EXE.' }
+          gh release create "${{ github.ref_name }}" $exe.FullName --title "GumballZ AI Studio ${{ github.ref_name }}" --generate-notes

@@ -1,0 +1,1377 @@
+<!doctype html>
+<html lang="vi" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>GUMBALLZ AI · Muse Studio Pro — Sản xuất Video, Ảnh &amp; Cổng OpenAI API</title>
+    <link rel="icon" href="/assets/icon.ico" />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <!-- ==================== TOP HORIZONTAL NAVIGATION BAR ==================== -->
+      <header class="top-navbar">
+        <div class="brand-card">
+          <img
+            src="/assets/gumballz-ai-logo.png"
+            alt="GUMBALLZ AI"
+            class="brand-logo"
+            onerror="this.style.display='none'"
+          />
+          <div class="brand-meta">
+            <div class="brand-title-row">
+              <span class="brand-title">GUMBALLZ AI</span>
+              <span class="brand-verified" title="Muse Studio Pro">✦</span>
+            </div>
+            <div class="brand-subtitle">Muse Studio Pro</div>
+          </div>
+        </div>
+
+        <nav class="top-nav-tabs">
+          <button class="nav-item active" data-view="batch">
+            <span class="nav-item-left">
+              <span class="nav-icon">🎬</span>
+              <span>Xưởng Video</span>
+            </span>
+            <span class="nav-badge" id="navBadgeBatch">0</span>
+          </button>
+
+          <button class="nav-item" data-view="tiktok">
+            <span class="nav-item-left">
+              <span class="nav-icon">🎵</span>
+              <span>Đăng TikTok</span>
+            </span>
+            <span class="nav-badge" id="navBadgeTiktok">0</span>
+          </button>
+
+          <button class="nav-item" data-view="chat">
+            <span class="nav-item-left">
+              <span class="nav-icon">✨</span>
+              <span>Kịch bản &amp; Chat</span>
+            </span>
+          </button>
+
+          <button class="nav-item" data-view="accounts">
+            <span class="nav-item-left">
+              <span class="nav-icon">👤</span>
+              <span>Tài khoản Muse.ai</span>
+            </span>
+            <span class="nav-badge" id="navBadgeAccounts">0</span>
+          </button>
+
+          <button class="nav-item" data-view="media">
+            <span class="nav-item-left">
+              <span class="nav-icon">🎞</span>
+              <span>Thư viện</span>
+            </span>
+            <span class="nav-badge" id="navBadgeMedia">0</span>
+          </button>
+
+          <button class="nav-item" data-view="tasks">
+            <span class="nav-item-left">
+              <span class="nav-icon">◷</span>
+              <span>Tiến trình</span>
+            </span>
+            <span class="nav-badge" id="navBadgeTasks">0</span>
+          </button>
+
+          <button class="nav-item" data-view="api">
+            <span class="nav-item-left">
+              <span class="nav-icon">⚙</span>
+              <span>Cổng API</span>
+            </span>
+          </button>
+
+          <button class="nav-item nav-item-donate" data-view="donate">
+            <span class="nav-item-left">
+              <span class="nav-icon">💬</span>
+              <span>Hỗ trợ</span>
+            </span>
+            <span class="nav-badge" style="background: var(--gold-gradient); color: #19384a">QR</span>
+          </button>
+        </nav>
+
+        <div class="top-nav-controls">
+          <div class="zoom-controls" title="Thu phóng giao diện">
+            <button class="zoom-btn" id="zoomOutBtn" title="Thu nhỏ (Ctrl -)">−</button>
+            <span class="zoom-val" id="zoomValueText" style="cursor: pointer" title="Đặt lại 100% (Ctrl 0)">100%</span>
+            <button class="zoom-btn" id="zoomInBtn" title="Phóng to (Ctrl +)">＋</button>
+          </div>
+          </button>
+        </div>
+      </header>
+
+      <!-- ==================== MAIN WORKSPACE ==================== -->
+      <main class="workspace">
+        <!-- VIEW 1: SPLIT STUDIO — LEFT CONFIG STEPS + RIGHT LIVE QUEUE -->
+        <section class="view-panel active" id="view-batch">
+          <div class="topbar">
+            <div class="topbar-left">
+              <div class="view-title">
+                <span>🎬</span>
+                <span>Xưởng Sản Xuất Video AI Hàng Loạt</span>
+              </div>
+              <div class="stat-pills">
+                <span class="stat-pill">Tổng: <strong id="batchStatTotal">0</strong></span>
+                <span class="stat-pill accent">Đã chọn: <strong id="batchStatSelected">0</strong></span>
+                <span class="stat-pill">Đang tạo: <strong id="batchStatRunning">0</strong></span>
+                <span class="stat-pill">Hoàn tất: <strong id="batchStatDone">0</strong></span>
+              </div>
+              <div class="batch-progress-wrap" title="Tiến độ hoàn thành toàn bộ bảng">
+                <div class="batch-progress-track">
+                  <div class="batch-progress-fill" id="batchOverallProgressFill" style="width: 0%"></div>
+                </div>
+                <span class="batch-progress-text" id="batchOverallProgressText">0/0 · 0%</span>
+              </div>
+            </div>
+            <div class="topbar-actions">
+              <button class="btn btn-soft btn-sm" id="btnToggleBulkDrawer" title="Thu gọn hoặc mở rộng cột Thiết lập bên trái">
+                ◧ Ẩn/Hiện Bảng Thiết Lập
+              </button>
+              <button class="btn btn-soft btn-sm" id="btnShowChromeWindow" title="Hiện và xếp gọn các cửa sổ Chrome dạng lưới nhỏ">
+                👁 Hiện Chrome
+              </button>
+              <button class="btn btn-sm" id="btnHideChromeWindow" title="Ẩn hoàn toàn cửa sổ Chrome chạy ngầm">
+                🙈 Ẩn Chrome
+              </button>
+              <button class="btn btn-danger btn-sm" id="btnDeleteSelectedBatch" title="Xóa các luồng đang tích chọn">
+                🗑 Xóa chọn
+              </button>
+            </div>
+          </div>
+
+          <div class="studio-split-body">
+            <!-- LEFT COLUMN: 3-STEP GUIDED WORKFLOW -->
+            <aside class="studio-left-panel" id="bulkSetupDrawer">
+              <!-- STEP 1: PROMPT & PRESETS -->
+              <div class="step-card">
+                <div class="step-header">
+                  <span class="step-title">
+                    <span class="step-num">1</span>
+                    <span>Nội dung &amp; Prompt Video</span>
+                  </span>
+                  <div style="display: flex; gap: 4px">
+                    <button class="btn btn-soft btn-sm" id="btnSaveCustomPreset" type="button" title="Lưu Prompt này vào Kho mẫu cá nhân">
+                      ⭐ Lưu
+                    </button>
+                    <button class="btn btn-sm" id="btnResetDefaultPrompts" type="button" title="Khôi phục câu lệnh mặc định">
+                      ↺ Mặc định
+                    </button>
+                  </div>
+                </div>
+
+                <textarea
+                  id="bulkVideoPromptsInput"
+                  class="textarea"
+                  rows="3"
+                  spellcheck="false"
+                  style="min-height: 66px; max-height: 110px; font-size: 12px"
+                  placeholder="Nhập Prompt Tạo Video cố định. Tự động lưu và áp dụng cho các luồng mới..."
+                ></textarea>
+
+                <div class="preset-chips-bar" id="quickPresetChipsBar"></div>
+
+                <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px">
+                  <button class="btn btn-soft btn-sm" id="btnOpenPresetModal" type="button" title="Mở Kho Mẫu Prompt chuyên nghiệp">
+                    📚 Kho Mẫu
+                  </button>
+                  <button class="btn btn-soft btn-sm" id="btnOpenBulkPasteModal" type="button" title="Dán nhiều dòng Prompt hoặc tải file .txt">
+                    📋 Dán nhiều dòng
+                  </button>
+                  <button class="btn btn-soft btn-sm" id="btnQuickAiPrompts" type="button" title="Chuyển sang xưởng viết kịch bản AI">
+                    ✨ Kịch bản AI
+                  </button>
+                </div>
+
+                <div style="display: flex; align-items: center; gap: 5px; padding-top: 4px; border-top: 1px dashed var(--line)">
+                  <span style="font-size: 11px; color: var(--muted); font-weight: 700">Số luồng:</span>
+                  <input
+                    type="number"
+                    id="promptStreamCountInput"
+                    class="input"
+                    min="1"
+                    max="50"
+                    value="3"
+                    style="width: 48px; height: 27px; text-align: center; font-weight: 800"
+                  />
+                  <button class="btn btn-primary btn-sm" id="btnCreateStreamsFromPrompt" type="button" style="flex: 1; height: 27px">
+                    ➕ Tạo Luồng
+                  </button>
+                  <button class="btn btn-soft btn-sm" id="btnAddOneStream" type="button" style="height: 27px">
+                    + 1 Luồng
+                  </button>
+                </div>
+              </div>
+
+              <!-- STEP 2: VIDEO SETTINGS & ACCOUNT -->
+              <div class="step-card">
+                <div class="step-header">
+                  <span class="step-title">
+                    <span class="step-num">2</span>
+                    <span>Thông số Video &amp; Tài khoản</span>
+                  </span>
+                </div>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 7px">
+                  <div>
+                    <label class="field-label">Tỉ lệ khung hình</label>
+                    <select id="bulkAspectSelect" class="select">
+                      <option value="9:16">9:16 (Dọc TikTok)</option>
+                      <option value="16:9">16:9 (Ngang YT)</option>
+                      <option value="1:1">1:1 (Vuông)</option>
+                      <option value="4:3">4:3</option>
+                      <option value="3:4">3:4</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label class="field-label">Thời lượng Video</label>
+                    <select id="bulkDurationSelect" class="select">
+                      <option value="5s">5 giây (Đơn)</option>
+                      <option value="6s">6 giây (Đơn)</option>
+                      <option value="8s">8 giây (Đơn)</option>
+                      <option value="10s">10 giây (Đơn)</option>
+                      <option value="15s">15 giây (🔗 Tự ghép)</option>
+                      <option value="20s" selected>20 giây (🔗 Tự ghép)</option>
+                      <option value="30s">30 giây (🔗 Tự ghép)</option>
+                      <option value="40s">40 giây (🔗 Tự ghép)</option>
+                      <option value="50s">50 giây (🔗 Tự ghép)</option>
+                      <option value="60s">60 giây (🔗 Tự ghép)</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label class="field-label">Độ phân giải</label>
+                    <select id="bulkQualitySelect" class="select">
+                      <option value="1K">1K (1080p HD)</option>
+                      <option value="2K">2K (QHD 1440p)</option>
+                      <option value="4K" selected>4K (Ultra HD)</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label class="field-label">Luồng song song (Tối đa 20)</label>
+                    <select id="bulkConcurrencySelect" class="select">
+                      <option value="1">1 luồng</option>
+                      <option value="2">2 luồng</option>
+                      <option value="3" selected>3 luồng</option>
+                      <option value="4">4 luồng</option>
+                      <option value="5">5 luồng</option>
+                      <option value="6">6 luồng</option>
+                      <option value="7">7 luồng</option>
+                      <option value="8">8 luồng</option>
+                      <option value="9">9 luồng</option>
+                      <option value="10">10 luồng</option>
+                      <option value="11">11 luồng</option>
+                      <option value="12">12 luồng</option>
+                      <option value="13">13 luồng</option>
+                      <option value="14">14 luồng</option>
+                      <option value="15">15 luồng</option>
+                      <option value="16">16 luồng</option>
+                      <option value="17">17 luồng</option>
+                      <option value="18">18 luồng</option>
+                      <option value="19">19 luồng</option>
+                      <option value="20">20 luồng (Tối đa)</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div>
+                  <label class="field-label">Tài khoản Muse.ai xử lý</label>
+                  <select id="bulkAccountSelect" class="select">
+                    <option value="">🔄 Tự động xoay vòng nick LIVE</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- STEP 3: CHARACTER & PRODUCT DROPZONE -->
+              <div class="step-card" id="productDropZone">
+                <div class="step-header">
+                  <span class="step-title">
+                    <span class="step-num">3</span>
+                    <span>Ảnh Nhân vật &amp; Sản phẩm</span>
+                  </span>
+                  <span class="bulk-panel-badge" id="bulkProductCountBadge">📦 0 SP (0 luồng)</span>
+                </div>
+
+                <div class="bulk-ref-group">
+                  <div class="bulk-ref-slot" style="width: 100%; justify-content: space-between">
+                    <button class="btn btn-soft btn-sm" id="btnUploadBulkCharacter" type="button">
+                      👤 + Ảnh Nhân vật cố định
+                    </button>
+                    <div id="bulkCharacterPreviewBox" style="display: none; align-items: center; gap: 4px">
+                      <img id="bulkCharacterThumb" src="" class="ref-thumb" />
+                      <span
+                        id="bulkCharacterName"
+                        style="font-size: 11px; color: var(--accent-strong); max-width: 90px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap"
+                      ></span>
+                      <button class="btn btn-danger btn-sm" id="btnClearBulkCharacter" type="button" style="padding: 1px 6px">×</button>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="bulk-ref-group" style="flex-direction: column; align-items: stretch; gap: 6px; padding: 7px">
+                  <div style="display: flex; gap: 5px; flex-wrap: wrap">
+                    <button class="btn btn-primary btn-sm" id="btnUploadBulkProduct" type="button" style="flex: 1" title="Chọn hoặc kéo thả nhiều ảnh SP cùng lúc">
+                      📦 + Ném / Chọn nhiều SP
+                    </button>
+                    <button class="btn btn-soft btn-sm" id="btnPromptUploadProducts" type="button" style="display: none">+</button>
+                    <button class="btn btn-soft btn-sm" id="btnUploadBulkProductTop" type="button" style="display: none">+</button>
+                    <button class="btn btn-danger btn-sm" id="btnClearBulkProduct" type="button" style="display: none">
+                      Xóa hết SP
+                    </button>
+                  </div>
+                  <div id="bulkProductListBox" class="product-chips-list"></div>
+                </div>
+
+                <div style="display: flex; flex-direction: column; gap: 4px; padding: 6px 8px; border-radius: 8px; background: var(--accent-soft); border: 1px solid rgba(32, 91, 136,0.38)">
+                  <label style="display: flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 800; cursor: pointer; color: var(--accent-strong)">
+                    <input type="checkbox" id="batchAutoTiktokToggle" checked />
+                    <span>🤖 Tự đưa vào Hàng đợi TikTok (Chờ kiểm tra SP &amp; Lịch TikTok)</span>
+                  </label>
+                  <input
+                    type="text"
+                    id="batchTiktokProductInput"
+                    class="input"
+                    style="height: 25px; font-size: 11px; padding: 2px 7px"
+                    placeholder="ID Sản phẩm TikTok (Trống = tự dùng ẢNH SP gốc đã render để khớp Showcase)"
+                  />
+                  <div id="batchTiktokScheduleHint" style="font-size: 10.5px; color: var(--muted); font-weight: 600">
+                    📅 Chế độ: Lên lịch trực tiếp TikTok Studio (cách 60p) · 🔇 Tắt tiếng gốc + 🎵 Nhạc đề xuất
+                  </div>
+                </div>
+              </div>
+
+              <!-- LAUNCH ACTIONS -->
+              <div style="display: flex; flex-direction: column; gap: 6px; margin-top: auto">
+                <button
+                  class="btn btn-primary"
+                  id="btnLoadAndRunBulk"
+                  type="button"
+                  style="width: 100%; padding: 11px 14px; font-size: 13.5px; font-weight: 900"
+                >
+                  🚀 BẮT ĐẦU SẢN XUẤT HÀNG LOẠT
+                </button>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 6px">
+                  <button class="btn btn-soft btn-sm" id="btnDownloadSelectedBatch" type="button">
+                    ⬇ Tải Video đã chọn
+                  </button>
+                  <button class="btn btn-sm" id="btnOpenMediaFolder" type="button">
+                    📂 Thư mục Media
+                  </button>
+                </div>
+                <button class="btn btn-soft btn-sm" id="btnPushBatchToTiktok" type="button" style="width: 100%">
+                  🎵 Đẩy Video đã xong sang TikTok &amp; Giỏ hàng
+                </button>
+              </div>
+            </aside>
+
+            <!-- RIGHT COLUMN: FILTER BAR & PRODUCTION TABLE -->
+            <div class="studio-right-panel">
+              <div class="batch-filter-bar">
+                <div class="batch-filter-pills" id="batchStatusFilterGroup">
+                  <button type="button" class="filter-pill active" data-filter="all">Tất cả</button>
+                  <button type="button" class="filter-pill" data-filter="idle">Chờ chạy</button>
+                  <button type="button" class="filter-pill" data-filter="running">Đang tạo</button>
+                  <button type="button" class="filter-pill" data-filter="done">Hoàn tất</button>
+                  <button type="button" class="filter-pill" data-filter="error">Bị lỗi</button>
+                </div>
+
+                <div style="flex: 1; min-width: 160px; max-width: 280px">
+                  <input
+                    type="text"
+                    id="batchSearchInput"
+                    class="input"
+                    placeholder="🔍 Tìm theo tên luồng hoặc prompt..."
+                    style="height: 28px; font-size: 11.5px"
+                  />
+                </div>
+
+                <div style="display: flex; align-items: center; gap: 5px; flex-wrap: wrap">
+                  <button type="button" class="btn btn-soft btn-sm" id="btnSelectPendingAndError" title="Chọn nhanh các dòng Chờ hoặc Lỗi">
+                    ☑ Chọn Chờ/Lỗi
+                  </button>
+                  <button type="button" class="btn btn-warn btn-sm" id="btnRetryErrorRows" title="Chạy lại các luồng bị lỗi">
+                    ⚡ Chạy lại Lỗi
+                  </button>
+                  <button type="button" class="btn btn-sm" id="btnDuplicateSelectedRows" title="Nhân bản các dòng đang chọn">
+                    📑 Nhân bản
+                  </button>
+                  <button type="button" class="btn btn-primary btn-sm" id="btnRunSelectedBatch" title="Chạy các dòng đang tích chọn">
+                    ▶ Chạy dòng chọn
+                  </button>
+                </div>
+              </div>
+
+              <div class="table-card">
+                <div class="table-scroll">
+                  <table class="data-table" id="batchTable">
+                    <thead>
+                      <tr>
+                        <th style="width: 28px">
+                          <input type="checkbox" id="selectAllBatch" checked />
+                        </th>
+                        <th style="width: 28px">#</th>
+                        <th style="width: 118px">Luồng</th>
+                        <th style="width: 220px">Prompt Video</th>
+                        <th style="width: 144px">Ảnh NV · SP · Khung</th>
+                        <th style="width: 186px">Tỉ lệ · Giây · CL</th>
+                        <th style="width: 86px">Ních</th>
+                        <th style="width: 128px">Trạng thái</th>
+                        <th style="width: 110px">Kết quả</th>
+                        <th class="sticky-action-col" style="width: 74px">Thao tác</th>
+                      </tr>
+                    </thead>
+                    <tbody id="batchTableBody"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 1B: TIKTOK AUTO PUBLISHER, PRODUCT CART, AI CAPTION & SCHEDULER -->
+        <section class="view-panel" id="view-tiktok">
+          <div class="topbar">
+            <div class="topbar-left">
+              <div class="view-title">
+                <span>🎵</span>
+                <span>Tự Động Đăng TikTok, Gắn Giỏ Hàng &amp; Lên Lịch</span>
+              </div>
+              <div class="stat-pills">
+                <span class="stat-pill" id="ttChromeConnPill">⚪ Tab TikTok: Chưa mở</span>
+                <span class="stat-pill">Hàng đợi: <strong id="ttStatTotal">0</strong></span>
+                <span class="stat-pill accent">⏰ Chờ/Lịch: <strong id="ttStatScheduled">0</strong></span>
+                <span class="stat-pill">✅ Đã đăng: <strong id="ttStatPosted">0</strong></span>
+                <span class="stat-pill" style="background: var(--danger-soft); color: var(--danger); border-color: rgba(226,76,75,0.35)">❌ Lỗi: <strong id="ttStatFailed">0</strong></span>
+              </div>
+            </div>
+            <div class="topbar-actions">
+              <button class="btn btn-soft btn-sm" id="btnToggleTtScheduler" type="button" title="Bật / Tắt bộ hẹn giờ tự động đăng nền">
+                ⏰ Lịch tự động: ĐANG BẬT
+              </button>
+              <button class="btn btn-soft btn-sm" id="btnTtCheckAll" type="button" title="Kiểm tra tất cả kênh &amp; tự nhận diện tên kênh">
+                🔍 Check tất cả kênh
+              </button>
+              <button class="btn btn-soft btn-sm" id="btnTtShowChrome" type="button" title="Hiện tab truy cập TikTok lên màn hình (tự mở nếu chưa chạy)">
+                👁 Hiện Tab TikTok
+              </button>
+              <button class="btn btn-sm" id="btnTtHideChrome" type="button" title="Ẩn toàn bộ tab/cửa sổ truy cập TikTok chạy ngầm">
+                🙈 Ẩn Tab TikTok
+              </button>
+              <button class="btn btn-danger btn-sm" id="btnTtClearFinished" type="button">
+                🗑 Dọn bài Đã đăng/Lỗi
+              </button>
+            </div>
+          </div>
+
+          <div class="tiktok-split-body">
+            <!-- LEFT: 4-STEP TIKTOK CONFIG & SCHEDULER -->
+            <aside class="studio-left-panel" id="tiktokSetupDrawer">
+              <!-- STEP 1: TIKTOK ACCOUNT & AUTO PUSH -->
+              <div class="step-card">
+                <div class="step-header">
+                  <span class="step-title">
+                    <span class="step-num">1</span>
+                    <span>Nhiều Kênh TikTok Riêng Biệt</span>
+                  </span>
+                  <span class="bulk-panel-badge" id="ttChannelCountBadge">0 kênh</span>
+                </div>
+                <div style="display: flex; gap: 5px; align-items: center">
+                  <select id="ttAccountSelect" class="select" style="flex: 1">
+                    <option value="">-- Chưa có kênh TikTok --</option>
+                  </select>
+                  <button class="btn btn-primary btn-sm" id="btnTtLoginBrowser" type="button" title="Tạo profile Chrome riêng &amp; mở đăng nhập 1 kênh TikTok mới">
+                    🌐 + Kênh mới
+                  </button>
+                  <button class="btn btn-soft btn-sm" id="btnTtCheckAccount" type="button" title="Kiểm tra &amp; nhận diện tên kênh đang chọn">
+                    🔍 Check
+                  </button>
+                </div>
+                <div class="tt-channels-list" id="ttChannelsList"></div>
+                <div class="tt-conn-banner" id="ttConnectionBanner">
+                  <div class="tt-conn-banner-text" id="ttConnectionBannerText">⚪ Tab truy cập TikTok: Chưa mở — bấm 👁 Hiện Tab TikTok hoặc 🌐 để kết nối.</div>
+                  <button class="btn btn-soft btn-sm" id="btnTtQuickToggleTab" type="button" style="flex-shrink: 0">👁 Hiện Tab</button>
+                </div>
+                <label class="tt-toggle-banner">
+                  <input type="checkbox" id="ttAutoPushToggle" checked />
+                  <span>🤖 Render xong tự viết AI &amp; đưa vào Hàng đợi (Chờ kiểm tra SP trước khi lên lịch)</span>
+                </label>
+              </div>
+
+              <!-- STEP 2: VIDEO SOURCE PICKER -->
+              <div class="step-card">
+                <div class="step-header">
+                  <span class="step-title">
+                    <span class="step-num">2</span>
+                    <span>Chọn Video đã Render</span>
+                  </span>
+                  <div style="display: flex; gap: 4px; align-items: center; flex-wrap: wrap">
+                    <button class="btn btn-soft btn-sm" id="btnTtSelectAllMedia" type="button" title="Chọn tất cả video">☑ Hết</button>
+                    <button class="btn btn-soft btn-sm" id="btnTtExpandMediaList" type="button" title="Mở rộng / Thu gọn chiều cao danh sách video">⤢ Kéo dài</button>
+                    <button class="btn btn-danger btn-sm" id="btnTtDeleteSelectedMedia" type="button" title="Xóa các video đang tích chọn khỏi Thư viện Media" style="font-weight: 700">🗑 Xóa chọn</button>
+                    <button class="btn btn-soft btn-sm" id="btnTtChooseLocalFiles" type="button" title="Chọn file video từ máy tính">📁 Ngoài</button>
+                    <button class="btn btn-sm" id="btnTtRefreshMedia" type="button" title="Tải lại danh sách video">🔄</button>
+                  </div>
+                </div>
+                <div class="tt-media-checklist" id="ttMediaChecklist">
+                  <div style="font-size: 11.5px; color: var(--muted); padding: 10px; text-align: center">
+                    Đang tải danh sách Video từ Thư viện Media...
+                  </div>
+                </div>
+                <div class="tt-media-resize-hint">
+                  <span id="ttMediaCountInfo">0 video</span>
+                  <span title="Dùng chuột kéo góc phải dưới để kéo dài hoặc thu gọn theo ý muốn">↘ Kéo góc để chỉnh độ dài</span>
+                </div>
+              </div>
+
+              <!-- STEP 3: ACCOUNT MODE, CART, AI & SOUND -->
+              <div class="step-card">
+                <div class="step-header">
+                  <span class="step-title">
+                    <span class="step-num">3</span>
+                    <span>Chế độ Kênh &amp; AI / Âm thanh</span>
+                  </span>
+                  <button class="btn btn-soft btn-sm" id="btnTtPreviewAi" type="button" title="Dùng AI viết thử tiêu đề &amp; hashtag">
+                    ✨ Viết mẫu AI
+                  </button>
+                </div>
+
+                <!-- Account Mode Selector -->
+                <div class="tt-account-mode-selector">
+                  <button type="button" class="tt-mode-pill active" id="btnTtModeAffiliate" title="Dành cho nick TikTok đã mở giỏ hàng (Shop / Showcase)">
+                    🛒 Có Giỏ Hàng
+                  </button>
+                  <button type="button" class="tt-mode-pill no-cart-mode" id="btnTtModeNoCart" title="Dành cho nick TikTok chưa mở giỏ hàng (Chỉ đăng video kéo view/tương tác, nuôi nick)">
+                    🎬 Chưa Mở Giỏ Hàng
+                  </button>
+                </div>
+
+                <!-- AFFILIATE MODE SECTION -->
+                <div id="ttAffiliateSection" style="display: flex; flex-direction: column; gap: 6px">
+                  <label style="display: flex; align-items: center; gap: 6px; font-size: 11.5px; font-weight: 800; cursor: pointer">
+                    <input type="checkbox" id="ttAttachProductCheck" checked />
+                    <span>🛒 Tự động gắn link SP đúng &amp; Đổi tên Giỏ hàng (Showcase)</span>
+                  </label>
+                  <div style="display: grid; grid-template-columns: 1.2fr 1fr; gap: 6px">
+                    <div>
+                      <label class="field-label">Link / ID SP (Ưu tiên Ảnh)</label>
+                      <input type="text" id="ttProductKeywordInput" class="input" placeholder="ID SP TikTok (Trống = khớp theo Ảnh SP gốc)" />
+                    </div>
+                    <div>
+                      <label class="field-label">Tên Giỏ hàng (≤30ch)</label>
+                      <input type="text" id="ttProductDisplayInput" class="input" maxlength="30" placeholder="Trống = AI tự đổi tên hay" />
+                    </div>
+                  </div>
+                </div>
+
+                <!-- NO-CART MODE SECTION (Chưa mở giỏ hàng) -->
+                <div id="ttNoCartSection" style="display: none; flex-direction: column; gap: 4px">
+                  <div class="tt-no-cart-cell">
+                    <div style="font-weight: 800; color: #286fa5; font-size: 11px; display: flex; align-items: center; gap: 5px">
+                      <span>🎬</span><span>Chế độ Kênh Chưa Mở Giỏ Hàng</span>
+                    </div>
+                    <div style="font-size: 10px; color: var(--muted); margin-top: 3px; line-height: 1.35">
+                      • <strong>Bỏ qua gắn sản phẩm:</strong> Không lo báo lỗi Showcase trống.<br/>
+                      • <strong>Tự động lên lịch:</strong> Video đăng đều đặn giữ tương tác.<br/>
+                      • <strong>AI viết tự nhiên:</strong> Chia sẻ, câu hỏi tương tác (không nhắc giỏ hàng).
+                    </div>
+                  </div>
+                </div>
+
+                <!-- TONE & HASHTAGS -->
+                <div style="display: grid; grid-template-columns: 1fr 1.2fr; gap: 6px">
+                  <div>
+                    <label class="field-label">Phong cách viết AI</label>
+                    <select id="ttToneSelect" class="select">
+                      <option value="review_bestseller">✨ Review / Trải nghiệm</option>
+                      <option value="flash_sale">🔥 Bắt Trend / Săn Deal</option>
+                      <option value="storytelling">💡 Kể chuyện cuốn hút</option>
+                      <option value="chuyen_gia">✅ Chia sẻ hữu ích</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label class="field-label">Hashtags mặc định</label>
+                    <input type="text" id="ttHashtagsInput" class="input" value="#xuhuong #tiktokshop #review #sanphamhot" />
+                  </div>
+                </div>
+
+                <label style="display: flex; align-items: center; gap: 6px; font-size: 11.5px; font-weight: 700; cursor: pointer">
+                  <input type="checkbox" id="ttAutoAiCheck" checked />
+                  <span>✨ Tự dùng AI viết Tiêu đề, Mô tả &amp; Hashtag</span>
+                </label>
+
+                <!-- SOUND & RECOMMENDED MUSIC BOX -->
+                <div class="tt-sound-box">
+                  <div class="tt-sound-box-title">
+                    <span>🎵</span><span>Âm thanh &amp; Nhạc Đề Xuất TikTok</span>
+                  </div>
+                  <div class="tt-sound-box-grid">
+                    <label style="display: flex; align-items: center; gap: 5px; font-size: 11px; font-weight: 700; cursor: pointer" title="Tắt âm thanh gốc của video khi đăng lên TikTok">
+                      <input type="checkbox" id="ttMuteOriginalCheck" checked />
+                      <span>🔇 Tắt tiếng gốc</span>
+                    </label>
+                    <label style="display: flex; align-items: center; gap: 5px; font-size: 11px; font-weight: 700; cursor: pointer" title="Tự động chọn ngẫu nhiên bài hát trong kho nhạc đề xuất của TikTok">
+                      <input type="checkbox" id="ttAddMusicCheck" checked />
+                      <span>🎵 Nhạc đề xuất random</span>
+                    </label>
+                  </div>
+                </div>
+              </div>
+
+              <!-- STEP 4: SCHEDULE & LAUNCH -->
+              <div class="step-card">
+                <div class="step-header">
+                  <span class="step-title">
+                    <span class="step-num">4</span>
+                    <span>Lịch đăng tự động</span>
+                  </span>
+                </div>
+                <select id="ttScheduleModeSelect" class="select">
+                  <option value="tiktok_native" selected>📅 Lên lịch trực tiếp trên TikTok Studio (15p–10 ngày · Chuẩn)</option>
+                  <option value="now">⚡ Đăng ngay lập tức (Không hẹn giờ)</option>
+                </select>
+                <div style="display: grid; grid-template-columns: 1.45fr 1fr; gap: 6px">
+                  <div>
+                    <label class="field-label">Bắt đầu đăng lúc</label>
+                    <input type="datetime-local" id="ttStartAtInput" class="input" />
+                  </div>
+                  <div>
+                    <label class="field-label">Giãn cách (Phút)</label>
+                    <input type="number" id="ttIntervalMinInput" class="input" min="5" max="1440" value="60" />
+                  </div>
+                </div>
+                <div id="ttScheduleHelpText" style="font-size: 10.5px; color: var(--muted); line-height: 1.35">
+                  📅 Tạo lịch trực tiếp trên <strong>TikTok Studio</strong> (tối thiểu +25p). Video nằm chờ ở bảng bên phải để bạn <strong>Kiểm tra đúng SP Showcase</strong> rồi bấm <strong>Lên lịch tất cả</strong>.
+                </div>
+              </div>
+
+              <button class="btn btn-primary" id="btnTtEnqueueVideos" type="button" style="width: 100%; padding: 10px 14px; font-size: 13px; font-weight: 900">
+                📥 ĐƯA VÀO HÀNG ĐỢI CHỜ KIỂM TRA
+              </button>
+            </aside>
+
+            <!-- RIGHT: TIKTOK PUBLISH QUEUE TABLE -->
+            <div class="studio-right-panel">
+              <div class="batch-filter-bar">
+                <div class="batch-filter-pills" id="ttStatusFilterGroup">
+                  <button type="button" class="filter-pill active" data-filter="all">Tất cả</button>
+                  <button type="button" class="filter-pill" data-filter="scheduled">Chờ kiểm / Lịch</button>
+                  <button type="button" class="filter-pill" data-filter="uploading">Đang xử lý</button>
+                  <button type="button" class="filter-pill" data-filter="posted">Đã lên lịch/đăng</button>
+                  <button type="button" class="filter-pill" data-filter="failed">Lỗi / Xác minh</button>
+                </div>
+                <div style="flex: 1; min-width: 140px; max-width: 210px">
+                  <input type="text" id="ttQueueSearchInput" class="input" placeholder="🔍 Tìm video hoặc caption..." style="height: 28px; font-size: 11.5px" />
+                </div>
+                <div style="display: flex; align-items: center; gap: 5px; flex-wrap: wrap">
+                  <button type="button" class="btn btn-soft btn-sm" id="btnTtVerifyProducts" style="font-weight: 800; border-color: var(--accent)" title="Quét Showcase kênh TikTok &amp; đối chiếu hình ảnh xem từng video có khớp đúng sản phẩm không (Chưa đăng bài)">
+                    🔍 Kiểm tra đúng SP Showcase
+                  </button>
+                  <button type="button" class="btn btn-primary btn-sm" id="btnTtScheduleAll" style="font-weight: 900" title="Bắt đầu gửi toàn bộ video đang chờ sang mục Lên lịch trực tiếp của TikTok Studio">
+                    📅 LÊN LỊCH TẤT CẢ LÊN TIKTOK
+                  </button>
+                  <button type="button" class="btn btn-soft btn-sm" id="btnTtSelectPending">☑ Chọn chờ</button>
+                  <button type="button" class="btn btn-soft btn-sm" id="btnTtAiWriteSelected">✨ AI Viết chọn</button>
+                  <button type="button" class="btn btn-soft btn-sm" id="btnTtRunSelected">▶ Chạy dòng chọn</button>
+                  <button type="button" class="btn btn-danger btn-sm" id="btnTtDeleteSelected">🗑 Xóa chọn</button>
+                </div>
+              </div>
+
+              <div class="table-card" style="flex: 1; min-height: 0">
+                <div class="table-scroll">
+                  <table class="data-table" id="tiktokQueueTable">
+                    <thead>
+                      <tr>
+                        <th style="width: 28px"><input type="checkbox" id="ttSelectAll" checked /></th>
+                        <th style="width: 28px">#</th>
+                        <th style="width: 165px">Video &amp; Kênh</th>
+                        <th style="width: 255px">Tiêu đề · Mô tả · Hashtag (Sửa trực tiếp)</th>
+                        <th style="width: 250px">Giỏ hàng &amp; Kiểm tra Showcase</th>
+                        <th style="width: 160px">Chế độ &amp; Giờ đăng</th>
+                        <th style="width: 135px">Trạng thái</th>
+                        <th class="sticky-action-col" style="width: 92px">Thao tác</th>
+                      </tr>
+                    </thead>
+                    <tbody id="tiktokQueueTableBody"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 2: MUSE.AI ACCOUNT POOL (TABLE FIRST FOR CLARITY) -->
+        <section class="view-panel" id="view-accounts">
+          <div class="topbar">
+            <div class="topbar-left">
+              <div class="view-title">
+                <span>👤</span>
+                <span>Quản lý Tài khoản Muse.ai</span>
+              </div>
+              <div class="stat-pills">
+                <span class="stat-pill accent">🟢 LIVE: <strong id="accStatActive">0</strong></span>
+                <span class="stat-pill" style="background: var(--danger-soft); color: var(--danger); border-color: rgba(226,76,75,0.35)">🔴 DIE: <strong id="accStatInvalid" style="color: var(--danger)">0</strong></span>
+                <span class="stat-pill">Tổng: <strong id="accStatTotal">0</strong></span>
+              </div>
+            </div>
+            <div class="topbar-actions">
+              <div style="display: inline-flex; align-items: center; gap: 4px">
+                <select id="multiLoginCountSelect" class="select" style="width: 125px">
+                  <option value="1" selected>1 ních mới</option>
+                  <option value="2">2 ních cùng lúc</option>
+                  <option value="3">3 ních cùng lúc</option>
+                  <option value="4">4 ních cùng lúc</option>
+                  <option value="5">5 ních cùng lúc</option>
+                  <option value="8">8 ních cùng lúc</option>
+                  <option value="10">10 ních cùng lúc</option>
+                  <option value="15">15 ních cùng lúc</option>
+                  <option value="20">20 ních cùng lúc</option>
+                </select>
+                <button class="btn btn-primary" id="btnBrowserLoginCookie">
+                  🌐 + Mở Chrome đăng nhập Ních mới
+                </button>
+              </div>
+              <button class="btn btn-soft" id="btnRenewAllAccounts">
+                🔍 Check LIVE / DIE (+48h)
+              </button>
+              <a class="btn" href="/admin/extension.zip" download>🧩 Extension (.zip)</a>
+              <a class="btn" href="/admin/tampermonkey.user.js" target="_blank">🐒 Tampermonkey</a>
+            </div>
+          </div>
+
+          <div class="table-card" style="flex: 1.2">
+            <div class="table-scroll">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>Tên ních / Email</th>
+                    <th>Trạng thái</th>
+                    <th>Số Cookie</th>
+                    <th>Hạn Cookie (hatch_vml)</th>
+                    <th>Quota đã dùng</th>
+                    <th>Lượt dùng / Lỗi</th>
+                    <th>Bảo hoạt gần nhất</th>
+                    <th>Thao tác</th>
+                  </tr>
+                </thead>
+                <tbody id="accountsTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="grid-2" style="flex-shrink: 0">
+            <div class="card">
+              <div class="card-title">
+                <span>➕ Nhập Cookie thủ công (Cookie-Editor JSON hoặc Header String)</span>
+              </div>
+              <div style="display: grid; grid-template-columns: 220px 1fr; gap: 8px; align-items: start">
+                <div>
+                  <label class="field-label">Tên gợi nhớ ních</label>
+                  <input type="text" id="accNameInput" class="input" placeholder="VD: Ních Muse Pro #1" />
+                  <button class="btn btn-primary" id="btnAddAccountManual" style="width: 100%; margin-top: 8px">
+                    + Lưu &amp; Check ngay
+                  </button>
+                </div>
+                <div>
+                  <label class="field-label">Chuỗi Cookie (Cần <code>hatch_sess</code>, <code>hatch_vml</code>, <code>hatch_gw</code>)</label>
+                  <textarea
+                    id="accCookieInput"
+                    class="textarea"
+                    rows="3"
+                    placeholder='Dán mảng JSON từ tiện ích Cookie-Editor hoặc chuỗi "hatch_sess=...; hatch_vml=..."'
+                  ></textarea>
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-title">
+                <span>🛡️ Quy trình quản lý đa tài khoản an toàn</span>
+              </div>
+              <div style="display: flex; flex-direction: column; gap: 6px; font-size: 12.5px; color: var(--muted); line-height: 1.5">
+                <div>• <strong>Bước 1:</strong> Bấm <strong style="color: var(--accent-strong)">🌐 + Mở Chrome đăng nhập Ních mới</strong> để hệ thống cấp cổng Profile sạch riêng biệt (<code>:9225</code>, <code>:9226</code>...).</div>
+                <div>• <strong>Bước 2:</strong> Đăng nhập Google / Email vào Muse.ai — Tool tự động bắt Cookie và đánh dấu <strong>LIVE</strong>.</div>
+                <div>• <strong>Bước 3:</strong> Tool tự động bảo hoạt gia hạn 48h định kỳ để ních không bị văng phiên.</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 3: SCRIPT GENERATOR (LEFT) + AI CHAT ASSISTANT (RIGHT) -->
+        <section class="view-panel" id="view-chat">
+          <div class="topbar">
+            <div class="topbar-left">
+              <div class="view-title">
+                <span>✨</span>
+                <span>Xưởng Viết Kịch Bản AI &amp; Trợ Lý Chat Muse-Spark</span>
+              </div>
+            </div>
+            <div class="topbar-actions">
+              <select id="chatModelSelect" class="select" style="width: 215px">
+                <option value="muse-spark">✦ muse-spark (Chat thông minh)</option>
+                <option value="muse-code">💻 muse-code (Chuyên lập trình)</option>
+                <option value="muse-image">🖼 muse-image (Vẽ ảnh trong Chat)</option>
+                <option value="muse-video">🎬 muse-video (Tạo video trong Chat)</option>
+              </select>
+              <button class="btn" id="btnClearChat">🧹 Xóa hội thoại</button>
+            </div>
+          </div>
+
+          <div class="chat-layout">
+            <!-- LEFT: SCRIPT GENERATOR -->
+            <div class="card" style="display: flex; flex-direction: column; gap: 9px; overflow-y: auto">
+              <div class="card-title">
+                <span>🎬 Xưởng Tạo Kịch Bản Hàng Loạt (Gemini / Muse-Spark)</span>
+              </div>
+
+              <div class="form-row" style="margin-bottom: 0">
+                <div>
+                  <label class="field-label">Nguồn AI viết kịch bản</label>
+                  <select id="scriptProviderSelect" class="select">
+                    <option value="gemini" selected>✨ Google Gemini API (Nhìn ảnh SP siêu chuẩn)</option>
+                    <option value="muse-spark">✦ Muse-Spark (Dùng ních Muse.ai)</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="field-label">Model Gemini</label>
+                  <select id="scriptGeminiModelSelect" class="select">
+                    <option value="gemini-2.5-flash" selected>gemini-2.5-flash (Nhanh &amp; Multimodal)</option>
+                    <option value="gemini-2.5-pro">gemini-2.5-pro (Sáng tạo chuyên sâu)</option>
+                    <option value="gemini-2.0-flash">gemini-2.0-flash</option>
+                  </select>
+                </div>
+              </div>
+
+              <div id="geminiKeyConfigBox" style="background: var(--bg-soft); border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px">
+                <label class="field-label">🔑 Google Gemini API Key (Tự động lưu trên máy)</label>
+                <div style="display: flex; gap: 6px">
+                  <input type="password" id="scriptGeminiKeyInput" class="input" placeholder="Dán mã AIzaSy... từ Google AI Studio vào đây" />
+                  <button class="btn btn-soft btn-sm" id="btnTestGeminiKey" type="button">🧪 Lưu &amp; Test Key</button>
+                </div>
+              </div>
+
+              <div>
+                <label class="field-label">Chủ đề hoặc ý tưởng kịch bản Video</label>
+                <textarea
+                  id="scriptTopicInput"
+                  class="textarea"
+                  rows="2"
+                  placeholder="VD: 5 cảnh video review sản phẩm phong cách TikTok triệu view, giữ nguyên sản phẩm mẫu, ánh sáng 4K..."
+                ></textarea>
+              </div>
+
+              <div>
+                <label class="field-label">Ảnh đính kèm (Nhân vật &amp; Nhiều Sản phẩm)</label>
+                <div class="bulk-ref-group">
+                  <div class="bulk-ref-slot">
+                    <button class="btn btn-soft btn-sm" id="btnUploadScriptCharacter" type="button">👤 +Nhân vật</button>
+                    <div id="scriptCharacterPreviewBox" style="display: none; align-items: center; gap: 4px">
+                      <img id="scriptCharacterThumb" src="" class="ref-thumb" style="width: 22px; height: 22px" />
+                      <span id="scriptCharacterName" style="font-size: 11px; color: var(--accent-strong); max-width: 75px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap"></span>
+                      <button class="btn btn-danger btn-sm" id="btnClearScriptCharacter" type="button" style="padding: 1px 5px">×</button>
+                    </div>
+                  </div>
+                  <span class="bulk-ref-divider"></span>
+                  <div class="bulk-ref-slot" style="flex: 1; min-width: 0">
+                    <button class="btn btn-soft btn-sm" id="btnUploadScriptProduct" type="button">📦 +Chọn nhiều SP</button>
+                    <div id="scriptProductListBox" class="product-chips-list"></div>
+                    <button class="btn btn-danger btn-sm" id="btnClearScriptProduct" type="button" style="display: none; padding: 1px 6px">Xóa hết</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-row" style="margin-bottom: 0; grid-template-columns: 0.9fr 1.25fr 1fr 0.95fr">
+                <div>
+                  <label class="field-label">Số cảnh</label>
+                  <select id="scriptCountSelect" class="select">
+                    <option value="2">2 cảnh</option>
+                    <option value="3" selected>3 cảnh</option>
+                    <option value="5">5 cảnh</option>
+                    <option value="8">8 cảnh</option>
+                    <option value="10">10 cảnh</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="field-label">Chế độ Luồng</label>
+                  <select id="scriptTargetMode" class="select">
+                    <option value="video" selected>🎬 Tạo Video AI (9:16)</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="field-label">Thời lượng</label>
+                  <select id="scriptDurationSelect" class="select">
+                    <option value="5s">5 giây (Đơn)</option>
+                    <option value="8s">8 giây (Đơn)</option>
+                    <option value="10s">10 giây (Đơn)</option>
+                    <option value="15s">15s (🔗 Tự ghép)</option>
+                    <option value="20s" selected>20s (🔗 Tự ghép)</option>
+                    <option value="30s">30s (🔗 Tự ghép)</option>
+                    <option value="40s">40s (🔗 Tự ghép)</option>
+                    <option value="50s">50s (🔗 Tự ghép)</option>
+                    <option value="60s">60s (🔗 Tự ghép)</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="field-label">Độ phân giải</label>
+                  <select id="scriptQualitySelect" class="select">
+                    <option value="1K">1K (1080p)</option>
+                    <option value="2K">2K (1440p)</option>
+                    <option value="4K" selected>4K (Ultra)</option>
+                  </select>
+                </div>
+              </div>
+
+              <button class="btn btn-primary" id="btnGenerateScriptPrompts">
+                ✨ Tạo kịch bản Video bằng AI
+              </button>
+
+              <label class="field-label" style="margin-top: 2px">Kết quả kịch bản Prompt (có thể chỉnh sửa)</label>
+              <textarea
+                id="scriptResultOutput"
+                class="textarea"
+                style="flex: 1; min-height: 95px"
+                placeholder="Nội dung Prompt Tạo Video sẽ xuất hiện tại đây..."
+              ></textarea>
+
+              <div style="display: flex; gap: 8px">
+                <button class="btn btn-soft" id="btnPushScriptToBatch" style="flex: 1">
+                  📥 Đẩy sang Xưởng Video
+                </button>
+                <button class="btn btn-primary" id="btnPushAndRunScriptBatch">
+                  🚀 Đẩy &amp; Chạy ngay
+                </button>
+              </div>
+            </div>
+
+            <!-- RIGHT: AI CHAT ASSISTANT -->
+            <div class="chat-box">
+              <div class="chat-messages" id="chatMessagesBox">
+                <div class="chat-msg assistant">
+                  Xin chào! Tôi là <strong>Muse-Spark AI</strong> bên trong <strong>GUMBALLZ AI · Muse Studio Pro</strong>.
+                  Hãy dùng khung bên trái để viết kịch bản hàng loạt hoặc nhắn yêu cầu bất kỳ tại đây!
+                </div>
+              </div>
+              <div class="chat-input-bar">
+                <input
+                  type="text"
+                  id="chatPromptInput"
+                  class="input"
+                  placeholder="Nhập câu hỏi hoặc yêu cầu cho Muse-Spark AI (Enter để gửi)..."
+                />
+                <button class="btn btn-primary" id="btnSendChat">Gửi lệnh ➤</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 4: MEDIA GALLERY -->
+        <section class="view-panel" id="view-media">
+          <div class="topbar">
+            <div class="topbar-left">
+              <div class="view-title">
+                <span>🎞</span>
+                <span>Thư viện Video &amp; Ảnh đã sản xuất</span>
+              </div>
+              <div class="stat-pills">
+                <span class="stat-pill accent">Tổng file: <strong id="mediaStatTotal">0</strong></span>
+              </div>
+            </div>
+            <div class="topbar-actions">
+              <input type="text" id="mediaSearchInput" class="input" placeholder="🔍 Tìm file media..." style="width: 190px" />
+              <select id="mediaFilterSelect" class="select" style="width: 140px">
+                <option value="all">Tất cả Media</option>
+                <option value="video">🎬 Chỉ Video</option>
+                <option value="image">🖼 Chỉ Ảnh</option>
+              </select>
+              <button class="btn" id="btnRefreshMedia">🔄 Làm mới</button>
+              <button class="btn btn-soft" id="btnPushMediaToTiktok">🎵 Đẩy sang TikTok</button>
+              <button class="btn btn-primary" id="btnExportAllMedia">⬇ Xuất hàng loạt</button>
+              <button class="btn btn-soft" id="btnOpenMediaFolderGallery">📂 Mở thư mục</button>
+            </div>
+          </div>
+
+          <div class="media-grid" id="mediaGalleryGrid"></div>
+        </section>
+
+        <!-- VIEW 5: TASKS & LOGS -->
+        <section class="view-panel" id="view-tasks">
+          <div class="topbar">
+            <div class="topbar-left">
+              <div class="view-title">
+                <span>◷</span>
+                <span>Nhật ký Tiến trình &amp; Hoạt động CDP</span>
+              </div>
+            </div>
+            <div class="topbar-actions">
+              <button class="btn" id="btnRefreshTasks">🔄 Làm mới</button>
+              <button class="btn btn-danger" id="btnClearTasks">🗑 Xóa lịch sử tiến trình</button>
+            </div>
+          </div>
+
+          <div class="grid-2" style="flex: 1; min-height: 0">
+            <div class="table-card">
+              <div style="padding: 10px 12px; font-weight: 800; border-bottom: 1px solid var(--line)">
+                Lịch sử Tiến trình API &amp; Batch
+              </div>
+              <div class="table-scroll">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Mã Task</th>
+                      <th>Loại / Model</th>
+                      <th>Prompt</th>
+                      <th>Trạng thái</th>
+                      <th>Thời gian</th>
+                    </tr>
+                  </thead>
+                  <tbody id="tasksTableBody"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="table-card">
+              <div style="padding: 10px 12px; font-weight: 800; border-bottom: 1px solid var(--line)">
+                Nhật ký Engine CDP trực tiếp
+              </div>
+              <div class="table-scroll" style="padding: 12px">
+                <pre class="code-block" id="engineLogsBox" style="height: 100%; margin: 0">Đang tải nhật ký...</pre>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 6: OPENAI API GATEWAY & SETTINGS -->
+        <section class="view-panel" id="view-api">
+          <div class="topbar">
+            <div class="topbar-left">
+              <div class="view-title">
+                <span>⚙</span>
+                <span>Cổng chuẩn OpenAI API (/v1) &amp; Cấu hình Hệ thống</span>
+              </div>
+            </div>
+            <div class="topbar-actions">
+              <button class="btn btn-primary" id="btnSaveSettings">💾 Lưu cấu hình hệ thống</button>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-title">
+                <span>🔑 Thông tin kết nối OpenAI-Compatible API</span>
+              </div>
+              <div style="display: flex; flex-direction: column; gap: 10px">
+                <div>
+                  <label class="field-label">OpenAI Base URL</label>
+                  <div style="display: flex; gap: 8px">
+                    <input type="text" id="apiBaseUrlInput" class="input" readonly />
+                    <button class="btn btn-soft" id="btnCopyBaseUrl">📋 Sao chép</button>
+                  </div>
+                </div>
+                <div>
+                  <label class="field-label">API Key bảo mật</label>
+                  <div style="display: flex; gap: 8px">
+                    <input type="text" id="apiKeyInput" class="input" readonly />
+                    <button class="btn btn-soft" id="btnCopyApiKey">📋 Sao chép</button>
+                    <button class="btn btn-warn" id="btnRotateApiKey">🔄 Đổi Key mới</button>
+                  </div>
+                </div>
+                <div>
+                  <label class="field-label">Model hỗ trợ</label>
+                  <div style="display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px">
+                    <span class="badge badge-ok">muse-spark</span>
+                    <span class="badge badge-ok">muse-code</span>
+                    <span class="badge badge-ok">muse-image</span>
+                    <span class="badge badge-ok">muse-video</span>
+                    <span class="badge badge-idle">gpt-4o</span>
+                    <span class="badge badge-idle">claude-sonnet-4</span>
+                    <span class="badge badge-idle">dall-e-3</span>
+                    <span class="badge badge-idle">sora / veo-3</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-title">
+                <span>⚡ Tinh chỉnh Hiệu năng, Gemini API &amp; Bảo hoạt</span>
+              </div>
+              <div class="form-row">
+                <div>
+                  <label class="field-label">Số luồng CDP tối đa (1 - 20)</label>
+                  <input type="number" id="setMaxConcurrency" class="input" min="1" max="20" value="5" />
+                </div>
+                <div>
+                  <label class="field-label">Chu kỳ bảo hoạt Cookie (Phút)</label>
+                  <input type="number" id="setKeepaliveMin" class="input" min="15" max="1440" value="360" />
+                </div>
+              </div>
+              <div class="form-row">
+                <div>
+                  <label class="field-label">Timeout Chat / Ảnh (Giây)</label>
+                  <input type="number" id="setGenTimeout" class="input" min="30" max="600" value="180" />
+                </div>
+                <div>
+                  <label class="field-label">Timeout Tạo Video (Giây)</label>
+                  <input type="number" id="setVideoTimeout" class="input" min="60" max="1800" value="600" />
+                </div>
+              </div>
+              <div class="form-row">
+                <div>
+                  <label class="field-label">Google Gemini API Key</label>
+                  <input type="password" id="setGeminiApiKey" class="input" placeholder="AIzaSy..." />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-title">
+              <span>💻 Ví dụ gọi API chuẩn OpenAI</span>
+            </div>
+            <pre class="code-block" id="apiCodeExamplesBox"></pre>
+          </div>
+        </section>
+
+        <!-- VIEW 7: COMMUNITY SUPPORT & OCB PAYMENT -->
+        <section class="view-panel" id="view-donate">
+          <div class="topbar">
+            <div class="topbar-left">
+              <div class="view-title"><span>💬</span><span>Cộng đồng &amp; Hỗ trợ</span></div>
+              <div class="stat-pills">
+                <span class="stat-pill accent"><strong>Discord · Telegram</strong></span>
+                <span class="stat-pill accent">OCB: <strong>0388205003</strong></span>
+                <span class="stat-pill">Zalo Admin: <strong>0388205003</strong></span>
+                <span class="stat-pill"><strong>NGUYEN QUOC HUNG</strong></span>
+              </div>
+            </div>
+            <div class="topbar-actions">
+              <button class="btn btn-soft btn-sm" id="btnCopyBankView" type="button" data-copy-text="0388205003">Copy STK</button>
+              <button class="btn btn-soft btn-sm" id="btnCopyPhoneView" type="button" data-copy-text="0388205003">Copy số điện thoại</button>
+              <button class="btn btn-primary btn-sm" id="btnOpenDonateModalFromView" type="button">Xem mã QR OCB</button>
+            </div>
+          </div>
+
+          <div class="support-layout">
+            <div class="card support-community-card">
+              <div class="card-title">Tham gia cộng đồng hỗ trợ</div>
+              <p class="support-description">Trao đổi hướng dẫn sử dụng, cập nhật và hỗ trợ kỹ thuật.</p>
+              <div class="support-platform-grid">
+                <article class="support-platform-card">
+                  <h3>Discord</h3>
+                  <p>Nhóm cộng đồng và hỗ trợ GumballZ AI.</p>
+                  <button class="btn btn-primary" id="btnJoinDiscordView" type="button" data-external-url="https://dsc.gg/gumballz">Tham gia Discord</button>
+                </article>
+                <article class="support-platform-card">
+                  <h3>Telegram</h3>
+                  <p>Kênh nhóm cộng đồng và hỗ trợ GumballZ AI.</p>
+                  <button class="btn btn-primary" id="btnJoinTelegramView" type="button" data-external-url="https://t.me/+EkTeXM7l96hiNjI1">Tham gia Telegram</button>
+                </article>
+              </div>
+              <div class="support-admin-row">
+                <div><strong>Zalo Admin</strong><span>0388205003 · Nguyễn Quốc Hưng</span></div>
+                <button class="btn btn-soft" type="button" data-external-url="https://zalo.me/0388205003">Nhắn Zalo Admin</button>
+              </div>
+            </div>
+
+            <div class="card donate-card support-payment-card">
+              <div class="card-title">Ủng hộ GumballZ AI tùy tâm</div>
+              <p class="support-description">Quét mã QR OCB và tự nhập số tiền bạn muốn ủng hộ.</p>
+              <div class="donate-qr-wrapper">
+                <img src="https://img.vietqr.io/image/OCB-0388205003-payos.svg?addInfo=GumbalLZ+AI+TOOL&amp;accountName=NGUYEN+QUOC+HUNG" alt="VietQR OCB ủng hộ tùy tâm, tài khoản 0388205003, NGUYEN QUOC HUNG" class="donate-qr-img" id="donateQrImg" title="Mã QR OCB ủng hộ tùy tâm" />
+              </div>
+              <div class="donate-bank-box">
+                <div class="donate-bank-row"><span>Ngân hàng</span><strong>OCB</strong></div>
+                <div class="donate-bank-row"><span>Số tài khoản</span><strong>0388205003</strong></div>
+                <div class="donate-bank-row"><span>Chủ tài khoản</span><strong>NGUYEN QUOC HUNG</strong></div>
+                <div class="donate-bank-row"><span>Số tiền</span><strong>Tùy tâm</strong></div>
+                <div class="donate-bank-row"><span>Nội dung</span><strong>GumbalLZ AI TOOL</strong></div>
+              </div>
+              <div class="support-payment-actions">
+                <button class="btn btn-primary" type="button" data-copy-text="0388205003">Copy số tài khoản</button>
+                <button class="btn btn-soft" type="button" id="btnZoomDonateQr">Phóng to mã QR</button>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <!-- ==================== BOTTOM PERSISTENT STATUS & DONATE BAR ==================== -->
+      <footer class="bottom-status-bar">
+        <div class="bottom-bar-group">
+          <span class="status-pill-dark">
+            <span>CDP:</span>
+            <span id="sideCdpStatus"><span class="status-dot"></span>Sẵn sàng</span>
+          </span>
+          <span class="status-pill-dark">
+            <span>Ních:</span>
+            <strong id="sideActiveAccounts">0 / 0 ních</strong>
+          </span>
+          <span class="status-pill-dark">
+            <span>Đang chạy:</span>
+            <strong id="sideRunningTasks">0 luồng</strong>
+          </span>
+          <button class="btn btn-sm" id="btnSideShowChrome" style="padding: 2px 7px; font-size: 10.5px; background: rgba(172, 207, 218,0.16); color: #ffffff; border-color: rgba(172, 207, 218,0.35)">
+            👁 Chrome
+          </button>
+          <button class="btn btn-sm" id="btnSideHideChrome" style="padding: 2px 7px; font-size: 10.5px; background: rgba(0,0,0,0.3); color: #e5cf9c; border-color: rgba(172, 207, 218,0.2)">
+            🙈 Ẩn
+          </button>
+          <button class="btn btn-sm" id="btnSideToggleTiktokChrome" type="button" title="Ẩn / Hiện nhanh tab Chrome truy cập TikTok (bấm để xem hoặc ẩn chạy ngầm)" style="padding: 2px 7px; font-size: 10.5px; background: rgba(172, 207, 218,0.16); color: #ffffff; border-color: rgba(172, 207, 218,0.35)">
+            <span id="sideTiktokConnBadge">🎵 TT: 👁 Hiện Tab</span>
+          </button>
+        </div>
+
+        <div class="bottom-bar-group">
+          <div class="endpoint-box" id="copyEndpointBox" title="Bấm để sao chép OpenAI Base URL">
+            <span>API:</span>
+            <span id="sideBaseUrlText">http://127.0.0.1:18638/v1</span>
+            <span>📋</span>
+          </div>
+          <span class="status-pill-dark">
+            <span>🔑</span>
+            <strong id="sideLicensePlan" style="color: #205b88">—</strong>
+          </span>
+          <div class="endpoint-box" id="copyMachineIdSidebar" title="Bấm để sao chép Mã Máy">
+            <span id="sideMachineIdText">Đang tải...</span>
+            <span>📋</span>
+          </div>
+        </div>
+
+        <div class="bottom-donate-strip" id="topCoffeeBanner">
+          <div class="bottom-donate-link" id="sideCoffeeCard" title="Mở trang Cộng đồng & Hỗ trợ">
+            <span>☕</span>
+            <span>OCB: 0388205003 · ☎️ 0388205003</span>
+          </div>
+          <button class="btn btn-sm" id="btnCopyBankTop" type="button" data-copy-text="0388205003" style="padding: 2px 6px; font-size: 10.5px; background: rgba(255,255,255,0.14); color: #ffffff; border-color: rgba(172, 207, 218,0.35)">
+            📋 STK
+          </button>
+          <button class="btn btn-sm" id="btnCopyPhoneTop" type="button" data-copy-text="0388205003" style="padding: 2px 6px; font-size: 10.5px; background: rgba(255,255,255,0.14); color: #ffffff; border-color: rgba(172, 207, 218,0.35)">
+            ☎️ SĐT
+          </button>
+          <button class="btn btn-primary btn-sm" id="btnShowQrModalTop" type="button" style="padding: 2px 8px; font-size: 10.5px">
+            QR Hỗ trợ
+          </button>
+          <span id="btnOpenWelcomeCoffeeModal" style="display: none"></span>
+        </div>
+      </footer>
+    </div>
+
+    <!-- Welcome Support & OCB QR Modal -->
+    <div class="modal-backdrop hidden" id="welcomeCoffeeModal">
+      <div class="modal-box welcome-coffee-modal-box support-welcome-modal">
+        <div class="welcome-modal-header">
+          <div class="welcome-modal-title"><span>OCB</span><span>Ủng hộ GumballZ AI tùy tâm</span></div>
+          <button class="btn btn-sm" id="welcomeModalCloseBtn" type="button">Đóng</button>
+        </div>
+        <div class="support-welcome-body">
+          <img src="https://img.vietqr.io/image/OCB-0388205003-payos.svg?addInfo=GumbalLZ+AI+TOOL&amp;accountName=NGUYEN+QUOC+HUNG" alt="VietQR OCB ủng hộ tùy tâm, tài khoản 0388205003, NGUYEN QUOC HUNG" id="welcomeDonateQrImg" class="welcome-qr-img" title="Mã QR OCB ủng hộ tùy tâm" />
+          <div class="support-welcome-details">
+            <h2>Ủng hộ tùy tâm</h2>
+            <p>Ngân hàng: <strong>OCB</strong></p>
+            <p>Số tài khoản: <strong>0388205003</strong></p>
+            <p>Chủ tài khoản: <strong>NGUYEN QUOC HUNG</strong></p>
+            <p>Số tiền: <strong>Tùy tâm</strong></p>
+            <p>Nội dung: <strong>GumbalLZ AI TOOL</strong></p>
+            <div class="support-welcome-actions">
+              <button class="btn btn-primary" type="button" data-copy-text="0388205003">Copy số tài khoản</button>
+              <button class="btn btn-soft" id="btnWelcomeGoDonate" type="button">Mở trang hỗ trợ</button>
+              <button class="btn btn-soft" id="btnWelcomeStartTool" type="button">Bắt đầu</button>
+            </div>
+            <div class="support-admin-row">
+              <div><strong>Zalo Admin</strong><span>0388205003 · Nguyễn Quốc Hưng</span></div>
+              <button class="btn btn-soft" type="button" data-external-url="https://zalo.me/0388205003">Nhắn Zalo</button>
+            </div>
+            <div class="support-platform-grid support-platform-grid-compact">
+              <button class="btn btn-soft" id="btnJoinDiscordWelcome" type="button" data-external-url="https://dsc.gg/gumballz">Mở Discord</button>
+              <button class="btn btn-soft" id="btnJoinTelegramWelcome" type="button" data-external-url="https://t.me/+EkTeXM7l96hiNjI1">Mở Telegram</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bulk Paste Prompts Modal -->
+    <div class="modal-backdrop hidden" id="bulkPasteModal">
+      <div class="modal-box" style="max-width: 720px">
+        <div class="modal-header">
+          <span>📋 Dán nhiều Prompt / Nhập từ File .TXT (Mỗi dòng = 1 Luồng Video)</span>
+          <button class="btn btn-sm" id="bulkPasteCloseBtn" type="button">✕ Đóng</button>
+        </div>
+        <div class="modal-body-left">
+          <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap">
+            <span style="font-size: 12.5px; color: var(--muted)">
+              Dán danh sách các câu lệnh Prompt bên dưới (mỗi dòng 1 video khác nhau), hoặc tải lên từ file <code>.txt</code>:
+            </span>
+            <button class="btn btn-soft btn-sm" id="btnImportPromptTxtFile" type="button">📄 Chọn file .TXT</button>
+          </div>
+          <textarea
+            id="bulkPasteTextarea"
+            class="textarea"
+            rows="10"
+            spellcheck="false"
+            style="min-height: 220px; font-size: 12.5px; line-height: 1.55"
+            placeholder="Ví dụ:
+Khung hình dọc 9:16. Người mẫu mặc váy lụa bước đi trên phố Paris lúc hoàng hôn, ánh sáng điện ảnh 4K...
+Khung hình dọc 9:16. Cận cảnh chai nước hoa thủy tinh đặt trên phiến đá cẩm thạch có giọt nước long lanh..."
+          ></textarea>
+          <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap">
+            <div style="display: flex; align-items: center; gap: 12px; font-size: 12px">
+              <span class="stat-pill accent">Nhận diện: <strong id="bulkPasteLineCount">0</strong> dòng</span>
+              <label style="display: inline-flex; align-items: center; gap: 5px; cursor: pointer; font-weight: 600">
+                <input type="checkbox" id="bulkPasteReplaceIdle" />
+                Thay thế các dòng chưa chạy hiện có
+              </label>
+            </div>
+            <div style="display: flex; gap: 8px">
+              <button class="btn" id="btnBulkPasteCancel" type="button">Hủy</button>
+              <button class="btn btn-primary" id="btnBulkPasteApply" type="button">➕ Tạo tất cả Luồng vào bảng</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Prompt Preset Library Modal -->
+    <div class="modal-backdrop hidden" id="presetLibraryModal">
+      <div class="modal-box" style="max-width: 820px">
+        <div class="modal-header">
+          <span>📚 Kho Mẫu Prompt Chuyên Nghiệp &amp; Mẫu Đã Lưu</span>
+          <button class="btn btn-sm" id="presetModalCloseBtn" type="button">✕ Đóng</button>
+        </div>
+        <div class="modal-body-left">
+          <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap">
+            <span style="font-size: 12.5px; color: var(--muted)">
+              Bấm <strong>"Áp dụng ngay"</strong> để đưa mẫu vào ô Prompt cố định (hoặc <strong>"+ Tạo 3 luồng"</strong> chạy luôn).
+            </span>
+          </div>
+          <div class="preset-library-grid" id="presetLibraryGrid"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Preview Modal -->
+    <div class="modal-backdrop hidden" id="mediaPreviewModal">
+      <div class="modal-box">
+        <div class="modal-header">
+          <span id="modalMediaTitle">Xem trước Media</span>
+          <div style="display: flex; gap: 8px">
+            <a class="btn btn-primary btn-sm" id="modalDownloadBtn" href="#" download>⬇ Tải xuống</a>
+            <button class="btn btn-sm" id="modalCloseBtn">✕ Đóng</button>
+          </div>
+        </div>
+        <div class="modal-body" id="modalMediaBody"></div>
+      </div>
+    </div>
+
+    <!-- Hidden file inputs -->
+    <input type="file" id="hiddenRowImageInput" accept="image/*" style="display: none" />
+    <input type="file" id="hiddenCharacterImageInput" accept="image/*" style="display: none" />
+    <input type="file" id="hiddenProductImageInput" accept="image/*" style="display: none" />
+    <input type="file" id="hiddenPromptFileInput" accept=".txt,.csv" style="display: none" />
+    <input type="file" id="hiddenTiktokVideoInput" accept="video/*" multiple style="display: none" />
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script src="/renderer.js"></script>
+  </body>
+</html>

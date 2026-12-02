@@ -1,0 +1,6 @@
+data/settings.json
+data/media/*
+dist/
+.env
+.env.*
+!.env.example

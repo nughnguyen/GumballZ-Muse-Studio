@@ -1,0 +1,8 @@
+{
+  "name": "gumballz-ai-studio",
+  "version": "1.3.0",
+  "description": "GumballZ AI Studio — Công cụ sản xuất Video, Ảnh, Chat AI và Cổng OpenAI API",
+  "main": "desktop/main.js",
+  "author": "Nguyễn Hồng Phương",
+  "license": "ISC"
+}

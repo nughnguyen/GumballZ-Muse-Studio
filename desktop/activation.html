@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Kích hoạt bản quyền — GumballZ MUSE AI Studio</title>
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+        background: linear-gradient(145deg, #1b1103 0%, #3a2204 52%, #140b01 100%);
+        color: #19384a;
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+        user-select: none;
+      }
+
+      .card {
+        width: 100%;
+        max-width: 520px;
+        background: rgba(25, 16, 4, 0.94);
+        border: 2px solid rgba(172, 207, 218, 0.45);
+        border-radius: 20px;
+        padding: 22px 24px;
+        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6), 0 0 30px rgba(40, 111, 165, 0.16);
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+
+      .header {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding-bottom: 12px;
+        border-bottom: 1px solid rgba(172, 207, 218, 0.25);
+      }
+
+      .logo {
+        width: 56px;
+        height: 56px;
+        border-radius: 14px;
+        border: 2px solid #accfda;
+        box-shadow: 0 4px 16px rgba(172, 207, 218, 0.35);
+      }
+
+      .title {
+        font-size: 18px;
+        font-weight: 900;
+        background: linear-gradient(135deg, #ffffff 0%, #accfda 55%, #286fa5 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        letter-spacing: 0.3px;
+      }
+
+      .subtitle {
+        font-size: 12.5px;
+        color: #e2c98d;
+        margin-top: 2px;
+      }
+
+      .lock-badge {
+        background: linear-gradient(135deg, rgba(172, 207, 218, 0.18) 0%, rgba(32, 91, 136, 0.16) 100%);
+        border: 1px solid rgba(172, 207, 218, 0.38);
+        border-radius: 12px;
+        padding: 10px 13px;
+        font-size: 12.5px;
+        line-height: 1.5;
+        color: #edf4f6;
+      }
+
+      .section-label {
+        font-size: 11.5px;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        color: #fcd34d;
+        margin-bottom: 5px;
+      }
+
+      .machine-box {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        background: #0d0802;
+        border: 1px solid rgba(172, 207, 218, 0.4);
+        border-radius: 11px;
+        padding: 9px 12px;
+      }
+
+      .machine-id {
+        flex: 1;
+        font-family: Consolas, monospace;
+        font-size: 15px;
+        font-weight: 800;
+        color: #205b88;
+        letter-spacing: 0.6px;
+        user-select: text;
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        padding: 8px 14px;
+        border-radius: 9px;
+        border: 1px solid rgba(172, 207, 218, 0.4);
+        background: rgba(172, 207, 218, 0.14);
+        color: #ffffff;
+        font-size: 12.5px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: all 0.15s ease;
+        white-space: nowrap;
+      }
+
+      .btn:hover {
+        background: rgba(172, 207, 218, 0.28);
+        border-color: #205b88;
+      }
+
+      .btn-primary {
+        background: linear-gradient(135deg, #205b88 0%, #286fa5 52%, #205b88 100%);
+        color: #241300;
+        border-color: #286fa5;
+        font-weight: 900;
+        font-size: 14px;
+        padding: 11px 18px;
+        box-shadow: 0 6px 18px rgba(40, 111, 165, 0.35);
+      }
+
+      .btn-primary:hover {
+        filter: brightness(1.07);
+        background: linear-gradient(135deg, #205b88 0%, #286fa5 52%, #205b88 100%);
+        color: #1a0d00;
+      }
+
+      .key-textarea {
+        width: 100%;
+        min-height: 82px;
+        background: #0d0802;
+        border: 1px solid rgba(172, 207, 218, 0.35);
+        border-radius: 11px;
+        padding: 10px 12px;
+        color: #19384a;
+        font-family: Consolas, monospace;
+        font-size: 12px;
+        resize: vertical;
+        outline: none;
+        user-select: text;
+      }
+
+      .key-textarea:focus {
+        border-color: #accfda;
+        box-shadow: 0 0 0 2px rgba(172, 207, 218, 0.22);
+      }
+
+      .status-msg {
+        padding: 9px 12px;
+        border-radius: 9px;
+        font-size: 12.5px;
+        font-weight: 700;
+        display: none;
+      }
+
+      .status-msg.error {
+        display: block;
+        background: rgba(220, 38, 38, 0.18);
+        border: 1px solid rgba(239, 68, 68, 0.45);
+        color: #fecaca;
+      }
+
+      .status-msg.ok {
+        display: block;
+        background: rgba(172, 207, 218, 0.18);
+        border: 1px solid rgba(172, 207, 218, 0.55);
+        color: #ffffff;
+      }
+
+      .contact-footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        padding: 10px 12px;
+        border-radius: 11px;
+        background: rgba(0, 0, 0, 0.32);
+        border: 1px solid rgba(172, 207, 218, 0.2);
+        font-size: 12px;
+        color: #e7d3a3;
+        flex-wrap: wrap;
+      }
+
+      :root { color-scheme: light; }
+      body {
+        background: #f5f8fa;
+        color: #19384a;
+      }
+      .card {
+        background: #fff;
+        border: 2px solid #65a1bf;
+        border-radius: 8px;
+        box-shadow: 2px 3px 8px rgba(40, 111, 165, 0.12);
+      }
+      .header { border-color: #accfda; }
+      .logo { border-color: #286fa5; box-shadow: 1px 2px 5px rgba(40, 111, 165, 0.14); }
+      .title {
+        background: none;
+        color: #205b88;
+        -webkit-text-fill-color: currentColor;
+      }
+      .subtitle, .section-label { color: #526b78; }
+      .lock-badge, .contact-footer {
+        background: #edf4f6;
+        color: #19384a;
+        border: 1px solid #accfda;
+        border-radius: 6px;
+      }
+      .machine-box, .key-textarea {
+        background: #fff;
+        color: #19384a;
+        border: 1.5px solid #65a1bf;
+        border-radius: 6px;
+      }
+      .machine-id { color: #205b88; }
+      .btn {
+        background: #edf4f6;
+        color: #19384a;
+        border: 1.5px solid #65a1bf;
+        border-radius: 6px;
+      }
+      .btn:hover { background: #cedde3; border-color: #286fa5; }
+      .btn-primary {
+        background: #286fa5;
+        color: #fff;
+        border-color: #205b88;
+        box-shadow: 2px 2px 0 rgba(40, 111, 165, 0.12);
+      }
+      .btn-primary:hover { background: #205b88; color: #fff; }
+      .key-textarea:focus-visible, button:focus-visible {
+        outline: 3px solid rgba(40, 111, 165, 0.35);
+        outline-offset: 2px;
+      }
+      .status-msg.error { background: #f9e5e7; color: #8f1d2c; border-color: #cf6874; }
+      .status-msg.ok { background: #e5f0f4; color: #205b88; border-color: #65a1bf; }
+    </style>
+  </head>
+  <body>
+    <div class="card">
+      <div class="header">
+        <img src="assets/gumballz-ai-logo.png" alt="GUMBALLZ AI" class="logo" />
+        <div>
+          <div class="title">MUSE AI STUDIO CLONE</div>
+          <div class="subtitle">License do chủ bản clone cấp, khóa theo máy tính</div>
+        </div>
+      </div>
+
+      <div class="lock-badge">
+        🔐 License được ràng buộc với <strong>Mã Máy (Hardware ID)</strong> này. Sao chép mã và dùng công cụ cấp license của chủ bản clone để tạo key cho máy này.
+      </div>
+
+      <div>
+        <div class="section-label">1. Mã Máy của bạn</div>
+        <div class="machine-box">
+          <span class="machine-id" id="machineIdText">Đang đọc mã máy...</span>
+          <button type="button" class="btn" id="btnCopyMachineId">📋 Copy Mã Máy</button>
+        </div>
+      </div>
+
+      <div>
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px">
+          <span class="section-label" style="margin-bottom: 0">2. Nhập Mã Kích Hoạt (Key)</span>
+          <button type="button" class="btn" id="btnPasteKey" style="padding: 4px 9px; font-size: 11.5px">📋 Dán mã</button>
+        </div>
+        <textarea
+          id="licenseKeyInput"
+          class="key-textarea"
+          spellcheck="false"
+          placeholder="Dán key GumballZ-... vào đây"
+        ></textarea>
+      </div>
+
+      <div class="status-msg" id="statusMsgBox"></div>
+
+      <button type="button" class="btn btn-primary" id="btnActivateNow">
+        🔓 Kích hoạt bản quyền &amp; Mở App ngay
+      </button>
+      <button type="button" class="btn" id="btnBuyLicense" style="width:100%;margin-top:9px;background:#e8f2f6;color:#173f5d">
+        Mua key va tu kich hoat
+      </button>
+
+      <div class="contact-footer">
+        Sao chép Mã Máy để nhận key GumballZ. Hỗ trợ / Zalo Admin: <strong>0388205003</strong>.
+      </div>
+    </div>
+
+    <script src="./activation.inline.js"></script>
+  </body>
+</html>
